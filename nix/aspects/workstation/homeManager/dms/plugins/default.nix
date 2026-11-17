@@ -50,6 +50,7 @@ with lib;
       dankStickerSearch = installAndEnable;
       dankTodo = installAndEnable;
       discordVoice = installAndEnable;
+      displayMirror = installAndEnable;
       dockerManager = installAndEnable;
       gitmojiLauncher = installAndEnable;
       homeAssistantMonitor = installAndEnable;
@@ -122,5 +123,8 @@ with lib;
     # usbManager
     udisks
     jq
+
+    # displayMirror
+    wl-mirror
   ];
 }
