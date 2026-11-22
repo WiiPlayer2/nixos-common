@@ -10,5 +10,13 @@
 
   programs = {
     pay-respects.enable = true;
+    tmux = {
+      enable = true;
+      clock24 = true;
+      extraConfig = ''
+        set -g allow-passthrough on
+        set -g mouse on
+      '';
+    };
   };
 }
