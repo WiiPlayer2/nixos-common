@@ -1,7 +1,10 @@
 { inputs, ... }:
 { lib, pkgs, ... }:
 let
-  inherit (lib) getExe';
+  inherit (lib)
+    getExe'
+    mkDefault
+    ;
 in
 {
   imports = [
@@ -20,7 +23,13 @@ in
     rekey.storageMode = "local";
   };
 
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = mkDefault false;
+      KbdInteractiveAuthentication = mkDefault false;
+    };
+  };
 
   nix.settings = {
     extra-experimental-features = [
