@@ -10,6 +10,9 @@ in
       autoUpdateService = true;
       hub = {
         collections = [ "crowdsecurity/linux" ];
+        postoverflows = [
+          "crowdsecurity/auditd-nix-wrappers-whitelist-process"
+        ];
       };
       settings.profiles = [
         {
