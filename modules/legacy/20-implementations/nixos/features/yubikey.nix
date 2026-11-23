@@ -8,8 +8,14 @@ in
   config = mkIf cfg.enable {
     services.pcscd.enable = true;
     security.pam = {
-      u2f.settings.cue = true;
-      services.login.u2fAuth = false;
+      u2f = {
+        enable = true;
+        settings.cue = true;
+      };
+      services = {
+        login.u2fAuth = false;
+        sshd.u2fAuth = false;
+      };
     };
   };
 }
