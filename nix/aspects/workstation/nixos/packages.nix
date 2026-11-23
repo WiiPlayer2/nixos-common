@@ -3,6 +3,7 @@
   environment.systemPackages = with pkgs; [
     pince
     appimage-run
+    keepassxc
   ];
 
   nixpkgs.overlays = [
