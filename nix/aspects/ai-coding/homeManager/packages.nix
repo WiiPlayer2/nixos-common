@@ -8,5 +8,6 @@
     hydra-acp-browser
     hydra-acp-notifier
     t3code
+    nono
   ];
 }
