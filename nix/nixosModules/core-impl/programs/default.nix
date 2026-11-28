@@ -13,7 +13,8 @@
     tmux = {
       enable = true;
       clock24 = true;
-      escapeTime = 1000; # ms = 1s
+      escapeTime = 0; # ms
+      newSession = true;
       extraConfig = ''
         set -g allow-passthrough on
         set -g mouse on
