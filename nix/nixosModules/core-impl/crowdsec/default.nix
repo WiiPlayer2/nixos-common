@@ -1,55 +1,89 @@
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 let
   inherit (lib)
+    mkMerge
+    mkOption
+    types
+    mapAttrsToList
     ;
+
+  yaml = pkgs.formats.yaml { };
+
+  cfgSettings = config.services.crowdsec.settings;
+
+  mapSettingsAttrsToList = mapAttrsToList (name: cfg: cfg // { inherit name; });
+
+  byNameOption = mkOption {
+    type = types.lazyAttrsOf yaml.type;
+    default = { };
+  };
 in
 {
-  services = {
-    crowdsec = {
-      enable = true;
-      autoUpdateService = true;
-      hub = {
-        collections = [ "crowdsecurity/linux" ];
-        postoverflows = [
-          "crowdsecurity/auditd-nix-wrappers-whitelist-process"
-        ];
+  options.services.crowdsec.settings = {
+    notificationsByName = byNameOption;
+    profilesByName = byNameOption;
+  };
+
+  config = mkMerge [
+    {
+      services.crowdsec.settings = {
+        notifications = mapSettingsAttrsToList cfgSettings.notificationsByName;
+        profiles = mapSettingsAttrsToList cfgSettings.profilesByName;
       };
-      settings.profiles = [
-        {
-          decisions = [
-            {
-              duration = "4h";
-              type = "ban";
-            }
-          ];
-          filters = [
-            "Alert.Remediation == true && Alert.GetScope() == 'Ip'"
-          ];
-          notifications = [ "file_default" ];
-          name = "default_ip_remediation";
-          on_success = "break";
-        }
-        {
-          decisions = [
-            {
-              duration = "4h";
-              type = "ban";
-            }
-          ];
-          filters = [
-            "Alert.Remediation == true && Alert.GetScope() == 'Range'"
-          ];
-          notifications = [ "file_default" ];
-          name = "default_range_remediation";
-          on_success = "break";
-        }
-      ];
-    };
+    }
+    {
+      services = {
+        crowdsec = {
+          enable = true;
+          autoUpdateService = true;
+          hub = {
+            collections = [ "crowdsecurity/linux" ];
+            postoverflows = [
+              "crowdsecurity/auditd-nix-wrappers-whitelist-process"
+            ];
+          };
+          settings = {
+            profilesByName.default_remediation = {
+              filters = [
+                "Alert.Remediation == true"
+              ];
+              decisions = [
+                {
+                  duration = "4h";
+                  type = "ban";
+                }
+              ];
+              notifications = [ "file" ];
+              on_success = "break";
+            };
 
-    crowdsec-firewall-bouncer.enable = true;
-  };
+            notificationsByName.file = {
+              type = "file";
+              log_level = "info";
+              format = ''
+                {{range . -}}
+                { "time": "{{.StopAt}}", "program": "crowdsec", "alert": {{. | toJson }} }
+                {{ end -}}
+              '';
+              log_path = "/tmp/crowdsec_alerts.json";
+              rotate = {
+                enabled = true;
+                max_size = 10; # MB
+                max_files = 5;
+                max_age = 5;
+                compress = true;
+              };
+            };
+          };
+        };
 
-  environment.etc = {
-    "crowdsec/notifications/file.yaml".source = ./notifications-file.yaml;
-  };
+        crowdsec-firewall-bouncer.enable = true;
+      };
+    }
+  ];
 }
