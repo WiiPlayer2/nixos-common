@@ -11,6 +11,10 @@ in
   config =
     with lib;
     mkIf cfg.enable {
+      home.packages = with pkgs; [
+        fastfetch
+      ];
+
       programs.hyfetch = {
         enable = true;
         settings = {
@@ -19,6 +23,8 @@ in
           color_align = {
             mode = "horizontal";
           };
+          backend = "fastfetch";
+          pride_month_disable = false;
         };
       };
     };
