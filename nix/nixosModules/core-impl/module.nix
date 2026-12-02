@@ -65,7 +65,7 @@ in
     ];
   };
 
-  networking.networkmanager.enable = true;
+  networking.networkmanager.enable = mkDefault true;
 
   virtualisation.vmVariant = inputs.self.nixosModules.virtualisation-qemu-vm;
 
