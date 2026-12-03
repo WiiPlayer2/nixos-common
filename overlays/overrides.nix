@@ -120,5 +120,33 @@ in
           namingModel = prevAttrs.namingModel or "auto/assistant";
         }
       );
+
+      rider = patchPinned {
+        pkg = prev.rider;
+        version = "2026.2.4";
+        overrideFn =
+          pkg:
+          pkg.overrideAttrs (
+            finalAttrs: prevAttrs: {
+              version = "2026.3.0.2";
+              buildNumber = "263.7307.355";
+              src = final.fetchurl {
+                url = "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.0.2.tar.gz";
+                hash = "sha256-0+hDE1lw1IxYAzaQIpv1llSXq1seEbrBuecHQyMiA7c=";
+              };
+              buildInputs = prevAttrs.buildInputs ++ [
+                final.libsecret
+                final.curl
+                final.bionic
+              ];
+              autoPatchelfIgnoreMissingDeps = [ "liblog.so" ];
+              preInstall = prevAttrs.preInstall or "" + ''
+                local backend="lib/ReSharperHost" dir
+                rm -f "$backend"/linux-*/libmsalruntime.so \
+                  "$backend"/runtimes/linux-*/native/libmsalruntime.so
+              '';
+            }
+          );
+      };
     };
 }
