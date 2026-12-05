@@ -58,6 +58,7 @@ in
                   type = "ban";
                 }
               ];
+              duration_expr = "Sprintf('%dh', (GetDecisionsCount(Alert.GetValue()) + 1) * 4)";
               notifications = [ "file" ];
               on_success = "break";
             };
