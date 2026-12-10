@@ -172,6 +172,10 @@
       # url = "path:/home/waldemar/source/DecentraNix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    vulnix = {
+      url = "github:nix-community/vulnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

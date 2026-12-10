@@ -67,6 +67,8 @@ in
               patches = (prevAttrs.patches or [ ]) ++ [ ./opencode-desktop-cli-dist.patch ];
             }
           );
+
+      vulnix = inputs.vulnix.packages.${prev.stdenv.hostPlatform.system}.vulnix;
     })
   ];
 }
