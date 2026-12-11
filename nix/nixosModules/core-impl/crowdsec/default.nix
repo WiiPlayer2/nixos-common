@@ -6,6 +6,7 @@
 }:
 let
   inherit (lib)
+    mkForce
     mkMerge
     mkOption
     types
@@ -85,6 +86,8 @@ in
 
         crowdsec-firewall-bouncer.enable = true;
       };
+
+      systemd.services.firewall.reloadIfChanged = mkForce false; # reload doesn't trigger the firewall bouncer to restart which messes with the blocked IPs
     }
   ];
 }
