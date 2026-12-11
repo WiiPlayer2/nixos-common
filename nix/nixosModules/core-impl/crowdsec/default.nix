@@ -11,6 +11,7 @@ let
     mkOption
     types
     mapAttrsToList
+    warn
     ;
 
   yaml = pkgs.formats.yaml { };
@@ -59,7 +60,7 @@ in
                   type = "ban";
                 }
               ];
-              duration_expr = "Sprintf('%dh', (GetDecisionsCount(Alert.GetValue()) + 1) * 4)";
+              duration_expr = warn "crowdsec duration_expr currently contains escape sequence %% which should not be needed on current nixpkgs" "Sprintf('%%dh', (GetDecisionsCount(Alert.GetValue()) + 1) * 4)";
               notifications = [ "file" ];
               on_success = "break";
             };
