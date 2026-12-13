@@ -7,7 +7,6 @@
     ./mullvad.nix
     ./openrgb.nix
     ./opentabletdriver.nix
-    ./p2p-clipboard.nix
     ./qemuGuest.nix
     ./samba.nix
     ./spice-autorandr.nix

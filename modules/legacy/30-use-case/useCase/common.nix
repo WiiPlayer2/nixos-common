@@ -87,9 +87,6 @@ in
         nemo.enable = true;
         firefox.enable = true;
       };
-      my.services = {
-        p2p-clipboard.enable = true;
-      };
     })
     (mkIf cfg.timetracking.active.enable {
       my.services = {

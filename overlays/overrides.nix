@@ -66,23 +66,24 @@ in
       # TODO: this is just a "temporary" workaround while the overlay is imported via the legacy hosts flake module and the newer core nixos module
       __common_is_applied = true;
 
-      poptracker = prev.unstable.poptracker.overrideAttrs (
-        finalAttrs: prevAttrs: {
-          installPhase =
-            let
-              elaboratedSystem = prev.lib.systems.elaborate prev.stdenv.hostPlatform.system;
-              arch = elaboratedSystem.qemuArch;
-              fixedInstallPhase = prev.lib.replaceStrings [ "x86_64" ] [ arch ] prevAttrs.installPhase;
-            in
-            fixedInstallPhase;
+      # TODO: check whether it's supported on aarch64 now
+      # poptracker = prev.unstable.poptracker.overrideAttrs (
+      #   finalAttrs: prevAttrs: {
+      #     installPhase =
+      #       let
+      #         elaboratedSystem = prev.lib.systems.elaborate prev.stdenv.hostPlatform.system;
+      #         arch = elaboratedSystem.qemuArch;
+      #         fixedInstallPhase = prev.lib.replaceStrings [ "x86_64" ] [ arch ] prevAttrs.installPhase;
+      #       in
+      #       fixedInstallPhase;
 
-          meta = prevAttrs.meta // {
-            platforms = prevAttrs.meta.platforms ++ [
-              "aarch64-linux"
-            ];
-          };
-        }
-      );
+      #     meta = prevAttrs.meta // {
+      #       platforms = prevAttrs.meta.platforms ++ [
+      #         "aarch64-linux"
+      #       ];
+      #     };
+      #   }
+      # );
 
       cyanrip = patchPinned {
         pkg = prev.cyanrip;
@@ -102,14 +103,14 @@ in
         '';
       };
 
-      pince = patchPinned {
-        pkg = prev.pince;
-        version = "0.4.5";
-        overrideFn = _: final.pince_0_10;
-        extraInfo = ''
-          The version in nixpkgs is very old and doesn't work correctly.
-        '';
-      };
+      # pince = patchPinned {
+      #   pkg = prev.pince;
+      #   version = "0.4.5";
+      #   overrideFn = _: final.pince_0_10;
+      #   extraInfo = ''
+      #     The version in nixpkgs is very old and doesn't work correctly.
+      #   '';
+      # };
 
       henro = prev.henro.overrideAttrs (
         finalAttrs: prevAttrs: {
@@ -145,6 +146,11 @@ in
                 rm -f "$backend"/linux-*/libmsalruntime.so \
                   "$backend"/runtimes/linux-*/native/libmsalruntime.so
               '';
+              meta = prevAttrs.meta // {
+                knownVulnerabilities = filter (
+                  x: !(hasPrefix "CVE-2026-111497" x) && !(hasPrefix "CVE-2026-114938" x)
+                ) prevAttrs.meta.knownVulnerabilities;
+              };
             }
           );
       };

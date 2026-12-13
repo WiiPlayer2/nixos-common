@@ -5,7 +5,6 @@
     ./monado.nix
     ./mullvad.nix
     ./openrgb.nix
-    ./p2p-clipboard.nix
     ./tagtime.nix
   ];
 }

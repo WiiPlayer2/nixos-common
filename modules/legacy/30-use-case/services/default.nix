@@ -2,6 +2,5 @@
 {
   imports = [
     ./generic.nix
-    ./p2p-clipboard.nix
   ];
 }
