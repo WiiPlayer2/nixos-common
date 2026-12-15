@@ -113,6 +113,15 @@ let
       hf-repo = mkDefault "unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ1_M";
     };
   };
+
+  model_qwen4_35b_a3b = {
+    imports = [
+      model_qwen3_8
+    ];
+    args = {
+      hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_M";
+    };
+  };
 in
 {
   environment.systemPackages = [
@@ -189,6 +198,13 @@ in
           ];
           name = "Qwen3.8 27B";
           contextSize = 262144;
+        };
+        "qwen4-35b-a3b" = { ... }: {
+          imports = [
+            model_qwen4_35b_a3b
+          ];
+          name = "Qwen4 35B A3B";
+          contextSize = 1048576;
         };
         "swift-1.5-qwen3.8-27b_64k" = { ... }: {
           imports = [
