@@ -199,40 +199,12 @@ in
           name = "Qwen3.8 27B";
           contextSize = 262144;
         };
-        "qwen4-35b-a3b" = { ... }: {
+        "qwen4-35b-a3b_128k" = { ... }: {
           imports = [
             model_qwen4_35b_a3b
           ];
-          name = "Qwen4 35B A3B";
-          contextSize = 1048576;
-        };
-        "swift-1.5-qwen3.8-27b_64k" = { ... }: {
-          imports = [
-            model_swift_1_5
-          ];
-          name = "Swift 1.5 Qwen3.8 27B (64k)";
-          contextSize = 64000;
-        };
-        "swift-1.5-qwen3.8-27b_128k" = { ... }: {
-          imports = [
-            model_swift_1_5
-          ];
-          name = "Swift 1.5 Qwen3.8 27B (128k)";
+          name = "Qwen4 35B A3B (128k)";
           contextSize = 128000;
-        };
-        "swift-1.5-qwen3.8-27b" = { ... }: {
-          imports = [
-            model_swift_1_5
-          ];
-          name = "Swift 1.5 Qwen3.8 27B";
-          contextSize = 262144;
-        };
-        "qwen3.8-flash_64k" = { ... }: {
-          imports = [
-            model_qwen3_8_flash_next
-          ];
-          name = "Qwen3.8 Flash (64k)";
-          contextSize = 64000;
         };
       };
     };
