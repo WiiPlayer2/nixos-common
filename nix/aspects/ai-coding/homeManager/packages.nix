@@ -9,5 +9,6 @@
     hydra-acp-notifier
     t3code
     nono
+    archon
   ];
 }

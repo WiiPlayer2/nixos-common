@@ -71,25 +71,25 @@ in
           #!/usr/bin/env bash
           dbus-send --print-reply --dest=org.keepassxc.KeePassXC.MainWindow /keepassxc org.keepassxc.KeePassXC.MainWindow.lockAllDatabases
         '')
-        (writeShellScriptBin "keepassxc-startup" ''
-          #!/usr/bin/env bash
-          keepassxc &
-          sleep ${toString cfg.startupUnlockDelay}
-          keepassxc-unlock
-          keepassxc-watch
-        '')
-        (writeShellScriptBin "keepassxc-watch" ''
-          #!/usr/bin/env bash
-          # KeepassXC watch for logout and unlock a database
+        # (writeShellScriptBin "keepassxc-startup" ''
+        #   #!/usr/bin/env bash
+        #   keepassxc &
+        #   sleep ${toString cfg.startupUnlockDelay}
+        #   keepassxc-unlock
+        #   keepassxc-watch
+        # '')
+        # (writeShellScriptBin "keepassxc-watch" ''
+        #   #!/usr/bin/env bash
+        #   # KeepassXC watch for logout and unlock a database
 
-          dbus-monitor --session "type=signal,interface=org.cinnamon.ScreenSaver" |
-            while read MSG; do
-              LOCK_STAT=`echo $MSG | grep boolean | awk '{print $2}'`
-              if [[ "$LOCK_STAT" == "false" ]]; then
-                  keepassxc-unlock
-              fi
-            done
-        '')
+        #   dbus-monitor --session "type=signal,interface=org.cinnamon.ScreenSaver" |
+        #     while read MSG; do
+        #       LOCK_STAT=`echo $MSG | grep boolean | awk '{print $2}'`
+        #       if [[ "$LOCK_STAT" == "false" ]]; then
+        #           keepassxc-unlock
+        #       fi
+        #     done
+        # '')
       ];
     };
 }

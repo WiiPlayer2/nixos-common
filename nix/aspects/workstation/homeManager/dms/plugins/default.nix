@@ -42,7 +42,7 @@ with lib;
       dankGifSearch = installAndEnable;
       dankHooks = {
         enable = true;
-        settings.sessionUnlocked = "keepassxc-unlock";
+        # settings.sessionUnlocked = "keepassxc-unlock";
       };
       dankKDEConnect = installAndEnable;
       dankNewsRssTicker = installAndEnable;
