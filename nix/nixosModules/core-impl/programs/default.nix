@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
+let
+  inherit (lib)
+    mkDefault
+    ;
+in
 {
   environment.systemPackages = with pkgs; [
     lshw
@@ -10,7 +15,7 @@
   ];
 
   programs = {
-    pay-respects.enable = true;
+    pay-respects.enable = mkDefault true;
     tmux = {
       enable = true;
       clock24 = true;

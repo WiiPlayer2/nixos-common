@@ -57,5 +57,8 @@ with lib;
         name = "FiraCode Nerd Font";
       };
     };
+
+    # Re-compiling packages just for styling is not really worth it
+    overlays.enable = false;
   };
 }
