@@ -66,7 +66,6 @@ with lib;
       gnome-terminal
       xed-editor
       gnome-calendar
-      gnome-screenshot
     ];
   };
 
