@@ -295,11 +295,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797744660,
-        "narHash": "sha256-BcNktfI4IxnbQWmyiILOlkOLwVZ/xj+JyeZhDVAmO40=",
+        "lastModified": 1797929195,
+        "narHash": "sha256-mVpwkDOwE3lg1iFVAWs/ZVXVtRb2yMgbDZ1oHAQkZdY=",
         "ref": "refs/heads/main",
-        "rev": "734858c8e0d2e40c7ed0381d94aa7b0f2ebbed84",
-        "revCount": 139,
+        "rev": "aca65f27721c048e88a765a21d27e41a50828cbf",
+        "revCount": 140,
         "submodules": true,
         "type": "git",
         "url": "https://git.web.home.dark-link.info/delulu-tools/DeluluRouter.git"
