@@ -1,16 +1,14 @@
-{ lib
-, config
-, flakeRoot
-, ...
+{
+  lib,
+  config,
+  flakeRoot,
+  ...
 }:
 with lib;
 let
   cfg = config.my.config;
 in
 {
-  # Set your time zone.
-  time.timeZone = cfg.time.timeZone;
-
   # Select internationalisation properties.
   i18n.defaultLocale = cfg.i18n.language;
 

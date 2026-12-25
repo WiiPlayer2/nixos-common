@@ -6,7 +6,7 @@
 }:
 with lib;
 {
-  time.timeZone = "Europe/Berlin";
+  time.timeZone = mkDefault "Europe/Berlin";
   console.keyMap = "de";
 
   programs = optionalAttrs (options.programs ? dank-material-shell) {
