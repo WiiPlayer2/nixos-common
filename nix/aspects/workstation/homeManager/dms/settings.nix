@@ -117,34 +117,35 @@ with lib;
             }
             // attrs;
         in
+        # width: 7
         [
-          (widget "user" 0 0 5 1)
-          (widget "settings" 5 0 1 1)
-          (widget "lock" 6 0 1 1)
-          (widget "power" 7 0 1 1)
+          (widget "user" 0 0 4 1)
+          (widget "settings" 4 0 1 1)
+          (widget "lock" 5 0 1 1)
+          (widget "power" 6 0 1 1)
 
           (widget "idleInhibitor" 0 1 2 1)
-          (widget "nightMode" 2 1 2 1)
-          (widget "darkMode" 4 1 2 1)
-          (widget' "battery" 6 1 2 1 {
+          (widget "nightMode" 2 1 1.5 1)
+          (widget "darkMode" 3.5 1 1.5 1)
+          (widget' "battery" 5 1 2 1 {
             batteryStyle = "solid";
             batteryColorMode = "theme";
           })
 
-          (widget "volumeSlider" 0 2 4 1)
-          (widget "brightnessSlider" 4 2 4 1)
+          (widget "volumeSlider" 0 2 3.5 1)
+          (widget "brightnessSlider" 3.5 2 3.5 1)
 
           (widget "wifi" 0 3 2 1)
-          (widget "builtin_vpn" 2 3 4 1)
-          (widget "bluetooth" 6 3 2 1)
+          (widget "builtin_vpn" 2 3 3 1)
+          (widget "bluetooth" 5 3 2 1)
 
-          (widget "builtin_cups" 0 4 4 1)
-          (widget "plugin_nextBootSelector" 4 4 4 1)
+          (widget "builtin_cups" 0 4 3.5 1)
+          (widget "plugin_nextBootSelector" 3.5 4 3.5 1)
 
-          (widget "audioOutput" 0 5 4 1)
-          (widget "audioInput" 4 5 4 1)
+          (widget "audioOutput" 0 5 3.5 1)
+          (widget "audioInput" 3.5 5 3.5 1)
 
-          (widget "edit" 7 6 1 1)
+          (widget "edit" 6 6 1 1)
         ];
 
       useAutoLocation = true; # TODO: maybe hardcode location
